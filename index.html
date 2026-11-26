@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Методика К. Замфир (модификация А. А. Реана) — мотивация профессиональной деятельности</title>
+<style>
+  :root {
+    --accent: #4a6fa5;
+    --accent-light: #e8f0fa;
+    --good: #2e7d32;
+    --mid: #f9a825;
+    --bad: #c62828;
+    --bg: #f6f8fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: #2c3e50;
+    line-height: 1.55;
+    padding: 24px 12px 60px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  h1 { font-size: 1.5rem; color: var(--accent); margin-bottom: 8px; }
+  .subtitle { color: #7a8aa0; font-size: 0.95rem; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(40,60,90,.08);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .intro { font-size: 0.95rem; color: #55606e; }
+  .intro b { color: #2c3e50; }
+  .legend { margin-top: 12px; padding: 12px 16px; background: var(--accent-light); border-radius: 10px; font-size: 0.9rem; }
+  .legend ul { margin: 6px 0 0 18px; }
+  .scale-head {
+    display: grid;
+    grid-template-columns: 1fr repeat(5, 1fr);
+    gap: 4px;
+    font-size: 0.72rem;
+    color: #7a8aa0;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .scale-head span { padding: 0 2px; }
+  .q {
+    display: grid;
+    grid-template-columns: 1fr repeat(5, 1fr);
+    gap: 4px;
+    align-items: center;
+    padding: 10px 6px;
+    border-radius: 10px;
+    transition: background .2s;
+  }
+  .q:hover { background: #f4f7fc; }
+  .q.answered { background: #f0f6ff; }
+  .q .text { font-size: 0.95rem; grid-column: 1; padding-right: 8px; }
+  .q label { display: flex; justify-content: center; }
+  .q input[type=radio] {
+    width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 30px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn:hover { background: #3a5a88; }
+  .btn-row { text-align: center; margin: 24px 0 6px; }
+  .hint { text-align: center; font-size: 0.85rem; color: #b04040; margin-top: 10px; min-height: 1.2em; }
+  #results { display: none; }
+  .res-block h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 12px; }
+  table.res {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 0.95rem;
+  }
+  table.res th, table.res td {
+    border: 1px solid #dde5ee;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  table.res th { background: var(--accent-light); }
+  table.res td:first-child, table.res th:first-child { text-align: left; }
+  .bar-row { margin: 14px 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+  .bar {
+    height: 18px;
+    background: #edf1f7;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .bar > div { height: 100%; border-radius: 9px; transition: width .8s ease; }
+  .verdict {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    font-size: 0.97rem;
+  }
+  .verdict.ok { background: #e8f5e9; border-left: 5px solid var(--good); }
+  .verdict.warn { background: #fff8e1; border-left: 5px solid var(--mid); }
+  .verdict.bad { background: #ffebee; border-left: 5px solid var(--bad); }
+  .ideal {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #55606e;
+    background: #f4f6fa;
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+  .answers-summary { font-size: 0.9rem; color: #55606e; margin-top: 8px; }
+  footer { text-align: center; font-size: 0.8rem; color: #9aa7b5; margin-top: 30px; }
+  @media (max-width: 560px) {
+    .scale-head span, .q label { font-size: 0.6rem; }
+    .q .text { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Мотивация профессиональной деятельности</h1>
+    <div class="subtitle">Методика К. Замфир в модификации А. А. Реана · время прохождения ≈ 10 минут</div>
+  </header>
+
+  <div class="card intro">
+    <p><b>Инструкция.</b> Прочитайте перечисленные ниже мотивы вашей профессиональной деятельности и оцените их значимость для вас по пятибалльной шкале: отметьте один из пяти вариантов ответа.</p>
+    <div class="legend">
+      Шкала оценки:<br>1 — в очень незначительной мере · 2 — в незначительной мере · 3 — в небольшой, но и немалой мере · 4 — в большой мере · 5 — в очень большой мере
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="scale-head">
+      <span></span>
+      <span>1<br>очень незначи&shy;тельная мера</span>
+      <span>2<br>незначи&shy;тельная мера</span>
+      <span>3<br>небольшая, но и немалая мера</span>
+      <span>4<br>большая мера</span>
+      <span>5<br>очень большая мера</span>
+    </div>
+    <div id="questions"></div>
+    <div class="btn-row">
+      <button class="btn" id="calcBtn">Узнать мой мотивационный комплекс</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="card res-block" id="results">
+    <h2>Ваши результаты</h2>
+    <table class="res">
+      <tr><th>Тип мотивации</th><th>Мотивы</th><th>Сумма баллов</th><th>Вес (средний балл)</th></tr>
+      <tr><td>Внутренняя мотивация (ВМ)</td><td>6, 7</td><td id="vmSum">—</td><td id="vmWeight">—</td></tr>
+      <tr><td>Внешняя положительная мотивация (ВПМ)</td><td>1, 2, 5</td><td id="vpmSum">—</td><td id="vpmWeight">—</td></tr>
+      <tr><td>Внешняя отрицательная мотивация (ВОМ)</td><td>3, 4</td><td id="vomSum">—</td><td id="vomWeight">—</td></tr>
+    </table>
+
+    <div class="bar-row">
+      <div class="bar-label"><span>ВМ — внутренняя мотивация</span><span id="vmBarVal"></span></div>
+      <div class="bar"><div id="vmBar" style="background:#2e7d32;width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>ВПМ — внешняя положительная мотивация</span><span id="vpmBarVal"></span></div>
+      <div class="bar"><div id="vpmBar" style="background:#f9a825;width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>ВОМ — внешняя отрицательная мотивация</span><span id="vomBarVal"></span></div>
+      <div class="bar"><div id="vomBar" style="background:#c62828;width:0%"></div></div>
+    </div>
+
+    <div class="verdict" id="verdict"></div>
+    <div class="ideal">
+      <b>Эталон (идеальное соотношение):</b> ВМ &gt; ВПМ &gt; ВОМ — внутренняя мотивация должна преобладать над внешней положительной, а внешняя положительная — над внешней отрицательной. Если именно так, деятельность для человека ценна сама по себе и, как правило, выполняется эффективно. Если соотношение нарушено — работа может быть менее эффективной; в этом случае стоит опираться на наиболее значимые для человека мотивы.
+    </div>
+    <p class="answers-summary" id="answersSummary"></p>
+  </div>
+
+  <footer>Диагностическая методика К. Замфир в модификации А. А. Реана. Использовать для административных мер (например, наказания сотрудников) категорически не рекомендуется.</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  "Денежный заработок.",
+  "Стремление к продвижению по службе.",
+  "Стремление избежать критики со стороны руководителя или коллег.",
+  "Стремление избежать возможных наказаний или неприятностей.",
+  "Потребность в достижении социального престижа и уважения со стороны других.",
+  "Удовлетворение от самого процесса и результата работы.",
+  "Возможность наиболее полной самореализации именно в данной области."
+];
+
+const container = document.getElementById('questions');
+QUESTIONS.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.id = 'q' + i;
+  let radios = '';
+  for (let s = 1; s <= 5; s++) {
+    radios += `<label><input type="radio" name="q${i}" value="${s}"></label>`;
+  }
+  div.innerHTML = `<span class="text"><b>${i + 1}.</b> ${q}</span>` + radios;
+  container.appendChild(div);
+  div.addEventListener('change', () => {
+    div.classList.add('answered');
+    const anyUnanswered = QUESTIONS.some((_, j) => !document.querySelector(`input[name="q${j}"]:checked`));
+    if (!anyUnanswered) document.getElementById('hint').textContent = '';
+  });
+});
+
+document.getElementById('calcBtn').addEventListener('click', () => {
+  const answers = [];
+  for (let i = 0; i < 7; i++) {
+    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!checked) {
+      document.getElementById('hint').textContent = 'Ответьте, пожалуйста, на все вопросы — некоторые ещё без отметки.';
+      document.getElementById('q' + i).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    answers.push(parseInt(checked.value, 10));
+  }
+
+  const groups = {
+    vm:  { name: 'Внутренняя мотивация (ВМ)',                 idx: [5, 6],     color: '#2e7d32' },
+    vpm: { name: 'Внешняя положительная мотивация (ВПМ)',     idx: [0, 1, 4],  color: '#f9a825' },
+    vom: { name: 'Внешняя отрицательная мотивация (ВОМ)',     idx: [2, 3],     color: '#c62828' }
+  };
+
+  const weights = {};
+  for (const key in groups) {
+    const g = groups[key];
+    const sum = g.idx.reduce((acc, j) => acc + answers[j], 0);
+    weights[key] = { name: g.name, sum, weight: sum / g.idx.length, color: g.color };
+  }
+
+  document.getElementById('vmSum').textContent = weights.vm.sum;
+  document.getElementById('vmWeight').textContent = weights.vm.weight.toFixed(2);
+  document.getElementById('vpmSum').textContent = weights.vpm.sum;
+  document.getElementById('vpmWeight').textContent = weights.vpm.weight.toFixed(2);
+  document.getElementById('vomSum').textContent = weights.vom.sum;
+  document.getElementById('vomWeight').textContent = weights.vom.weight.toFixed(2);
+
+  [['vm','vmBar','vmBarVal'], ['vpm','vpmBar','vpmBarVal'], ['vom','vomBar','vomBarVal']].forEach(([k, bar, val]) => {
+    document.getElementById(bar).style.width = (weights[k].weight / 5 * 100) + '%';
+    document.getElementById(val).textContent = weights[k].weight.toFixed(2) + ' из 5';
+  });
+
+  const vm = weights.vm.weight, vpm = weights.vpm.weight, vom = weights.vom.weight;
+  const verdict = document.getElementById('verdict');
+  const fmt = w => w.toFixed(2);
+
+  if (vm > vpm && vpm > vom) {
+    verdict.className = 'verdict ok';
+    verdict.innerHTML = `<b>Соотношение: ВМ (${fmt(vm)}) &gt; ВПМ (${fmt(vpm)}) &gt; ВОМ (${fmt(vom)}) — эталонный вариант.</b><br>Ваш мотивационный комплекс совпадает с оптимальным: деятельность для вас ценна сама по себе, внутренние мотивы доминируют. Такое сочетание обычно говорит о наибольшей вовлечённости и эффективности в работе, причём внешние стимулы скорее поддерживают мотивацию, чем разрушают её.`;
+  } else if (vm <= vpm && vpm > vom) {
+    verdict.className = 'verdict warn';
+    verdict.innerHTML = `<b>Соотношение: ВМ (${fmt(vm)}) ${vm <= vpm ? '≤' : ''} ВПМ (${fmt(vpm)}) &gt; ВОМ (${fmt(vom)}).</b><br>Внутренняя мотивация не преобладает над внешней положительной. Ведущими для вас остаются заработок, карьера и признание. Работа может выполняться вполне эффективно, но ценность самой деятельности стоит «подпитать»: искать в ней больше смысла, автономии и интересных задач — так мотивация станет более устойчивой.`;
+  } else if (vom >= vpm && vom >= vm) {
+    verdict.className = 'verdict bad';
+    verdict.innerHTML = `<b>Соотношение: ВОМ (${fmt(vom)}) ≥ ВПМ (${fmt(vpm)}), ВМ (${fmt(vm)}).</b><br>Ведущую роль играют внешние отрицательные мотивы — страх критики, наказаний и неприятностей. Это наименее благоприятный комплекс: деятельность удерживается давлением, а не интересом к ней. Такое положение может быстро истощать мотивацию. Стоит снизить избыточное давление (со стороны руководства или собственного перфекционизма) и целенаправленно находить во внутренней стороне работы то, что вам действительно ценно.`;
+  } else {
+    verdict.className = 'verdict warn';
+    verdict.innerHTML = `<b>Соотношение: ВМ (${fmt(vm)}), ВПМ (${fmt(vpm)}), ВОМ (${fmt(vom)}) — не совпадает с эталоном.</b><br>Эталонный порядок ВМ &gt; ВПМ &gt; ВОМ не соблюдается: внутренняя мотивация не является ведущей. Обратите внимание на то, что для вас по-настоящему значимо в работе, — опора на ваши самые сильные мотивы поможет поддерживать вовлечённость и продуктивность.`;
+  }
+
+  const summary = 'Ваши ответы: ' + answers.map((v, i) => (i + 1) + ' — ' + v).join('; ') + '.';
+  document.getElementById('answersSummary').textContent = summary;
+
+  const res = document.getElementById('results');
+  res.style.display = 'block';
+  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>
